@@ -1,3 +1,5 @@
 #### This is not a tutorial HowTo display an image on the LCD using the STM32F4, this is an unofficial documentation how the image is presented to be displayed.
 
 There are several softwares developed by ST or third party to dump the binaries of an BMP file and generate c code and header files. However, I did not find any software available for linux,  so, after reading how the BMP files is organized and what type of images uses this LCD controller. I wrote a [code](https://github.com/ckevar/stm32f4_img2c) to generate C and header files. 
+
+According the [Application Note AN4861](https://www.st.com/resource/en/application_note/dm00287603-lcdtft-display-controller-ltdc-on-stm32-mcus-stmicroelectronics.pdf), the required images for the LCD are RGB 565 format. Regularly an image is RGB 888, that means that a colour can be represented by 24 bits, 8 bits per channel. However, this LCD doesn support such amount of colours according to the [unofficial datasheet](http://dl.btc.pl/kamami_wa/dm-lcd35rt.pdf)
